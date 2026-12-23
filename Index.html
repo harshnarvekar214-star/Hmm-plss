@@ -1,0 +1,229 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>I'm Sorry, Ayushri ❤️</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Poppins:wght@400;500;600&display=swap');
+
+*{box-sizing:border-box;margin:0;padding:0}
+
+body{
+  font-family:'Poppins',sans-serif;
+  background:linear-gradient(135deg,#fff0f5,#ffe1eb,#fff5f0);
+  color:#654454;
+  min-height:100vh;
+  overflow-x:hidden;
+}
+
+main{
+  width:min(92%,650px);
+  margin:auto;
+  padding:55px 0;
+  text-align:center;
+}
+
+.eyebrow{
+  color:#bd7891;
+  letter-spacing:4px;
+  font-size:11px;
+  text-transform:uppercase;
+}
+
+h1,h2{
+  font-family:'Playfair Display',serif;
+  color:#a94e72;
+}
+
+h1{font-size:clamp(42px,9vw,65px);margin:20px 0}
+
+.card{
+  background:#ffffffd9;
+  border:1px solid white;
+  border-radius:28px;
+  padding:35px 25px;
+  box-shadow:0 15px 45px #a94e7218;
+  margin:25px 0;
+}
+
+.card p{
+  line-height:2;
+  font-size:15px;
+  margin:14px 0;
+}
+
+.strong{color:#b24f76;font-weight:600}
+
+.signature{
+  font-family:'Playfair Display',serif;
+  font-style:italic;
+  font-size:24px;
+  color:#a94e72;
+  margin-top:20px;
+}
+
+.heart{
+  font-size:32px;
+  animation:beat 1.5s infinite;
+}
+@keyframes beat{50%{transform:scale(1.2)}}
+
+.icecream-area{padding:40px 10px}
+h2{font-size:34px;margin:12px 0}
+
+.icecream{
+  font-size:115px;
+  margin:25px 0;
+  cursor:pointer;
+  display:inline-block;
+  transition:transform .25s;
+  filter:drop-shadow(0 8px 8px #a94e7225);
+}
+.icecream:active{transform:scale(1.2) rotate(-10deg)}
+
+.flavours{
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:center;
+  gap:10px;
+  margin:20px 0;
+}
+
+button{
+  font-family:inherit;
+  border:0;
+  border-radius:30px;
+  padding:12px 20px;
+  cursor:pointer;
+  background:#c76c8e;
+  color:white;
+  font-size:14px;
+  transition:.2s;
+}
+button:hover{transform:translateY(-3px)}
+.flavour{
+  background:white;
+  color:#a94e72;
+  border:1px solid #f1c4d3;
+}
+.flavour.active{background:#c76c8e;color:white}
+
+#message{
+  min-height:48px;
+  line-height:1.7;
+  color:#a65d78;
+  font-size:14px;
+  margin:18px auto;
+}
+
+footer{
+  padding:35px 10px;
+  color:#b17d91;
+  font-size:12px;
+}
+
+.floating{
+  position:fixed;
+  bottom:-30px;
+  color:#e9aabe;
+  opacity:.5;
+  pointer-events:none;
+  animation:floatUp linear forwards;
+}
+@keyframes floatUp{
+  to{transform:translateY(-110vh) rotate(180deg);opacity:0}
+}
+</style>
+</head>
+<body>
+
+<main>
+  <div class="eyebrow">A little something from Harsh</div>
+  <h1>Dear Ayushri <span>❤️</span></h1>
+
+  <section class="card">
+    <div class="heart">💗</div>
+
+    <p>I'm sorry. I misunderstood you, and I'm truly sorry for everything.</p>
+
+    <p class="strong">You mean a lot to me, more than I can put into words.</p>
+
+    <p>I never wanted to hurt you or make you feel bad.</p>
+
+    <p class="strong">I'm sorry for everything, Ayushri. ❤️</p>
+
+    <div class="signature">— Harsh</div>
+  </section>
+
+  <section class="icecream-area">
+    <div class="eyebrow">A little sweetness for you</div>
+    <h2>Your Ice Cream 🍦</h2>
+    <p style="font-size:14px;color:#987483">
+      Choose your favourite flavour!
+    </p>
+
+    <div class="icecream" id="icecream" onclick="scoop()">🍦</div>
+
+    <div class="flavours">
+      <button class="flavour active" onclick="choose('🍦','Vanilla',this)">Vanilla</button>
+      <button class="flavour" onclick="choose('🍨','Chocolate',this)">Chocolate</button>
+      <button class="flavour" onclick="choose('🍧','Strawberry',this)">Strawberry</button>
+      <button class="flavour" onclick="choose('🍦','Butterscotch',this)">Butterscotch</button>
+    </div>
+
+    <div id="message">A little sweetness, just for you. ❤️</div>
+
+    <button onclick="scoop()">Add another scoop 🍨</button>
+  </section>
+
+  <footer>Made with love by Harsh ❤️</footer>
+</main>
+
+<script>
+let scoops=0;
+
+function choose(emoji,flavour,button){
+  document.getElementById('icecream').textContent=emoji;
+  document.getElementById('message').textContent=
+    flavour+'! Your favourite, hopefully. ❤️';
+
+  document.querySelectorAll('.flavour').forEach(b=>{
+    b.classList.remove('active');
+  });
+  button.classList.add('active');
+}
+
+function scoop(){
+  scoops++;
+  const messages=[
+    'One more scoop for you! ❤️',
+    'Extra sweetness, just for you! 🍦',
+    'Hope this brings a little smile! 💗',
+    'You deserve all the sweetness! 🍨',
+    'A virtual ice cream hug! ❤️'
+  ];
+  document.getElementById('message').textContent=
+    messages[(scoops-1)%messages.length];
+
+  const ice=document.getElementById('icecream');
+  ice.style.transform='scale(1.2) rotate(-10deg)';
+  setTimeout(()=>ice.style.transform='',250);
+}
+
+function floatingHeart(){
+  const heart=document.createElement('div');
+  heart.className='floating';
+  heart.textContent=['♡','♥','💗'][Math.floor(Math.random()*3)];
+  heart.style.left=Math.random()*100+'%';
+  heart.style.fontSize=(15+Math.random()*18)+'px';
+  heart.style.animationDuration=(6+Math.random()*5)+'s';
+  document.body.appendChild(heart);
+  setTimeout(()=>heart.remove(),11000);
+}
+setInterval(floatingHeart,900);
+</script>
+
+</body>
+</html>
